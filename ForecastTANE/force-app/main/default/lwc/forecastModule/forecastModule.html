@@ -1,0 +1,90 @@
+<template>
+    <div class="slds-box slds-theme_default container-eph">
+        <div class="slds-grid slds-grid_align-spread slds-m-bottom_medium slds-p-bottom_small border-bottom">
+            <div class="slds-col">
+                <h1 class="slds-text-heading_large eph-title">EPH- POLANCO</h1>
+                <p class="slds-text-body_small slds-text-color_weak">Reporte de Forecast</p>
+            </div>
+            <div class="slds-col slds-align-middle">
+                <div class="slds-button-group">
+                    <lightning-button label="EDIT" onclick={handleEdit} icon-name="utility:edit"></lightning-button>
+                    <lightning-button label="GUARDAR" variant="brand" onclick={handleSave} icon-name="utility:save" class="slds-m-left_x-small"></lightning-button>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_7-of-12 slds-p-right_medium">
+                <table class="slds-table slds-table_bordered slds-no-row-hover custom-table">
+                    <thead>
+                        <tr class="slds-line-height_reset header-row">
+                            <th scope="col"><div class="slds-truncate">EJES</div></th>
+                            <th scope="col"><div class="slds-truncate">VENTA REAL</div></th>
+                            <th scope="col"><div class="slds-truncate">BUDGET</div></th>
+                            <th scope="col"><div class="slds-truncate">FORECAST</div></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PLATA</td>
+                            <td>$300,000</td>
+                            <td rowspan="5" class="v-align-middle border-left">$2,500,000</td>
+                            <td><lightning-input type="number" variant="label-hidden" data-id="plata" onchange={handleForecastChange} disabled={isReadonly}></lightning-input></td>
+                        </tr>
+                        <tr>
+                            <td>PLATA CON OTROS</td>
+                            <td>$400,000</td>
+                            <td><lightning-input type="number" variant="label-hidden" data-id="plataOtros" onchange={handleForecastChange} disabled={isReadonly}></lightning-input></td>
+                        </tr>
+                        <tr>
+                            <td>DIAMANTES</td>
+                            <td>$200,000</td>
+                            <td><lightning-input type="number" variant="label-hidden" data-id="diamantes" onchange={handleForecastChange} disabled={isReadonly}></lightning-input></td>
+                        </tr>
+                        <tr>
+                            <td>ORO</td>
+                            <td>$50,000</td>
+                            <td><lightning-input type="number" variant="label-hidden" data-id="oro" onchange={handleForecastChange} disabled={isReadonly}></lightning-input></td>
+                        </tr>
+                        <tr>
+                            <td>ORFEBRERIA</td>
+                            <td>-</td>
+                            <td><lightning-input type="number" variant="label-hidden" data-id="orfebreria" onchange={handleForecastChange} disabled={isReadonly}></lightning-input></td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><b>TOTAL</b></td>
+                            <td><b>$950,000</b></td>
+                            <td><b>$2,500,000</b></td>
+                            <td><b><lightning-formatted-number value={totalForecast} format-style="currency"></lightning-formatted-number></b></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-12">
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label label-situacion">DESCRIBA SU SITUACION ACTUAL</label>
+                    <div class="slds-form-element__control">
+                        <textarea 
+                            class="slds-textarea custom-text-box" 
+                            placeholder="Ingrese el contexto estratégico del día..."
+                            onchange={handleContextChange}
+                            disabled={isReadonly}>
+                        </textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-m-top_xlarge slds-text-align_right">
+            <lightning-button 
+                variant="success" 
+                label="Guardar" 
+                title="Cierra el registro para reporte de BI" 
+                onclick={handleCierreFinal} 
+                icon-name="utility:checkin"
+                class="btn-cierre">
+            </lightning-button>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,379 @@
+/* ============================================================
+   TANE MÉXICO — CLIENT TARGETING V2.0
+   BrandBook Oficial: #79242F · Crema · Negro Editorial
+   Fix visual: fondo diferenciado por sección, no todo blanco
+   ============================================================ */
+
+:host {
+    /* Paleta BrandBook */
+    --tane-red:           #79242F;
+    --tane-red-dark:      #5C1A22;
+    --tane-red-ghost:     #F7ECED;
+    --tane-red-tint:      #E8C5C9;
+
+    --tane-black:         #111111;
+    --tane-charcoal:      #2C2A27;
+    --tane-muted:         #767270;
+    --tane-stone:         #C8C4BC;
+
+    --tane-border:        #DDD9D3;
+    --tane-linen:         #E8E3DA;
+    --tane-cream:         #F2EFE8;  /* Fondo general cálido */
+    --tane-ivory:         #F8F6F2;  /* Secciones internas */
+    --tane-white:         #FFFFFF;  /* Solo inputs y cards destacados */
+
+    --tane-green:         #1D5C39;
+    --tane-green-bg:      #E8F3EC;
+    --tane-green-border:  #A8D0B8;
+
+    --tane-ease: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    /* ── SLDS Hooks: Accordion ── */
+    --slds-c-accordion-heading-text-color:             var(--tane-charcoal);
+    --slds-c-accordion-heading-font-weight:            700;
+    --slds-c-accordion-summary-color-background:       var(--tane-ivory);
+    --slds-c-accordion-summary-color-background-hover: var(--tane-cream);
+
+    /* ── SLDS Hooks: Datatable ── */
+    --slds-c-datatable-color-background:               var(--tane-white);
+    --slds-c-datatable-header-color-background:        var(--tane-black);
+    --slds-c-datatable-header-color-text:              var(--tane-white);
+    --slds-c-datatable-row-color-background-hover:     var(--tane-red-ghost);
+    --slds-c-datatable-color-border:                   var(--tane-border);
+
+    /* ── SLDS Hooks: Botones brand ── */
+    --slds-c-button-brand-color-background:            var(--tane-red);
+    --slds-c-button-brand-color-border:                var(--tane-red);
+    --slds-c-button-brand-color-background-hover:      var(--tane-red-dark);
+    --slds-c-button-brand-color-border-hover:          var(--tane-red-dark);
+    --slds-c-button-brand-text-color:                  var(--tane-white);
+
+    /* ── SLDS Hooks: Toggles y checkboxes ── */
+    --slds-c-checkbox-toggle-color-background-checked: var(--tane-red);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+.tane-container {
+    background-color: var(--tane-cream);  /* Fondo general CREMA, no blanco */
+    min-height: 100vh;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: var(--tane-charcoal);
+}
+
+/* ============================================================
+   HEADER — Borde izquierdo rojo + fondo blanco solo aquí
+   ============================================================ */
+.tane-header {
+    background: var(--tane-white) !important;
+    border: none !important;
+    border-left: 5px solid var(--tane-red) !important;
+    box-shadow: 0 2px 12px rgba(17,17,17,0.07) !important;
+    padding: 1.25rem 1.5rem !important;
+    border-radius: 0 3px 3px 0;
+}
+.tane-subtitle {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: var(--tane-red);
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    display: block;
+}
+.tane-title {
+    font-size: 1.4rem !important;
+    font-weight: 700 !important;
+    color: var(--tane-black) !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+.tane-icon-header {
+    --slds-c-icon-color-foreground-default: var(--tane-red);
+}
+
+/* ============================================================
+   CARD PRINCIPAL — Fondo crema, no blanco
+   ============================================================ */
+.tane-card-filters {
+    background: var(--tane-ivory) !important; /* Ivory cálido, no blanco */
+    border: 1px solid var(--tane-border) !important;
+    border-radius: 4px;
+    box-shadow: 0 2px 16px rgba(17,17,17,0.06);
+}
+.tane-card-filters:hover {
+    box-shadow: 0 6px 24px rgba(121,36,47,0.08);
+}
+
+/* ── Label de sección dentro del accordion ── */
+.tane-block-subtitle {
+    font-size: 0.63rem;
+    font-weight: 700;
+    color: var(--tane-charcoal);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid var(--tane-red); /* Acento rojo siempre visible */
+    padding-bottom: 5px;
+    margin-bottom: 14px;
+}
+
+/* Títulos dentro de paneles */
+.tane-box-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+.tane-sub-heading {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--tane-charcoal);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-left: 3px solid var(--tane-red); /* Acento visual */
+    padding-left: 8px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+/* ── SOB checkboxes horizontales ── */
+.tane-sob-row .slds-checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* ============================================================
+   FOOTER DEL CARD — Fondo diferenciado del body
+   ============================================================ */
+.tane-card-filters .slds-card__footer {
+    background: var(--tane-cream);
+    border-top: 1px solid var(--tane-linen);
+}
+
+/* ============================================================
+   BLOQUE INCLUSIÓN — Verde sobre fondo blanco puro
+   ============================================================ */
+.tane-box-inclusion {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-green-border);
+    border-top: 4px solid var(--tane-green);
+    border-radius: 4px;
+    transition: var(--tane-ease);
+    position: relative;
+}
+.tane-box-inclusion:hover {
+    box-shadow: 0 4px 16px rgba(29,92,57,0.1);
+    border-color: var(--tane-green);
+    border-top-color: var(--tane-green);
+}
+.tane-box-inclusion .tane-box-title { color: var(--tane-green); }
+
+/* ============================================================
+   BLOQUE EXCLUSIÓN — Rojo TANE sobre fondo blanco puro
+   ============================================================ */
+.tane-box-exclusion {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-red-tint);
+    border-top: 4px solid var(--tane-red);
+    border-radius: 4px;
+    transition: var(--tane-ease);
+    position: relative;
+}
+.tane-box-exclusion:hover {
+    box-shadow: 0 4px 16px rgba(121,36,47,0.1);
+    border-color: var(--tane-red);
+    border-top-color: var(--tane-red);
+}
+.tane-box-exclusion .tane-box-title { color: var(--tane-red); }
+
+/* Focus coloreado por contexto */
+.tane-box-inclusion .slds-input:focus,
+.tane-box-inclusion .slds-combobox__input:focus {
+    border-color: var(--tane-green) !important;
+    box-shadow: 0 0 0 1px var(--tane-green-bg);
+}
+.tane-box-exclusion .slds-input:focus,
+.tane-box-exclusion .slds-combobox__input:focus {
+    border-color: var(--tane-red) !important;
+    box-shadow: 0 0 0 1px var(--tane-red-ghost);
+}
+
+/* ============================================================
+   CONTACTABILIDAD — Cajas sobre fondo crema
+   ============================================================ */
+.tane-activity-box {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-border);
+    border-radius: 4px;
+    height: 100%;
+    transition: var(--tane-ease);
+}
+.tane-activity-box:hover {
+    border-color: var(--tane-red);
+    box-shadow: 0 2px 8px rgba(121,36,47,0.08);
+}
+
+/* ============================================================
+   MONTOS — Panel con acento rojo izquierdo
+   ============================================================ */
+.tane-finance-container {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-border);
+    border-left: 4px solid var(--tane-red);
+    border-radius: 4px;
+    transition: var(--tane-ease);
+}
+.tane-finance-container:hover {
+    box-shadow: 0 4px 16px rgba(17,17,17,0.06);
+}
+
+/* ============================================================
+   OMNI BOXES (Email / WhatsApp)
+   ============================================================ */
+.tane-omni-box {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-border);
+    border-radius: 4px;
+    height: 100%;
+    transition: var(--tane-ease);
+}
+.tane-omni-box:hover {
+    box-shadow: 0 4px 16px rgba(17,17,17,0.08);
+}
+.email-box    { border-top: 4px solid var(--tane-red); }
+.whatsapp-box { border-top: 4px solid #25D366; }
+
+/* ── Asset preview ── */
+.tane-asset-preview {
+    min-height: 90px;
+    background: var(--tane-cream);
+    border: 1px dashed var(--tane-border);
+    border-radius: 4px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: var(--tane-ease);
+}
+.tane-asset-preview:hover { border-color: var(--tane-red); }
+.tane-image-preview {
+    max-width: 100%;
+    max-height: 120px;
+    object-fit: contain;
+    border-radius: 2px;
+}
+.tane-empty-asset {
+    text-align: center;
+    color: var(--tane-stone);
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+}
+.tane-divider {
+    border: none;
+    border-top: 1px solid var(--tane-linen);
+    margin: 1rem 0;
+}
+
+/* ============================================================
+   SPINNER
+   ============================================================ */
+.tane-spinner-box {
+    text-align: center;
+    background: var(--tane-white);
+    border: 1px solid var(--tane-border);
+    border-top: 3px solid var(--tane-red);
+    border-radius: 4px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(17,17,17,0.07);
+    display: inline-block;
+}
+.tane-spinner-text {
+    font-size: 0.72rem;
+    color: var(--tane-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.75rem;
+    display: block;
+}
+
+/* ============================================================
+   TABLA DE RESULTADOS
+   ============================================================ */
+.tane-table-card {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-border) !important;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(17,17,17,0.05);
+    transition: var(--tane-ease);
+}
+.tane-table-card:hover {
+    box-shadow: 0 6px 24px rgba(17,17,17,0.08);
+}
+.tane-table-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--tane-black);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.tane-datatable-wrapper { overflow-x: auto; }
+
+/* ── Empty state ── */
+.tane-empty-state {
+    font-size: 0.85rem;
+    color: var(--tane-muted);
+    font-style: italic;
+    letter-spacing: 0.4px;
+}
+
+/* ============================================================
+   DROPDOWNS — Scroll para listas largas (+30 items)
+   ============================================================ */
+.tane-container lightning-combobox .slds-dropdown {
+    max-height: 250px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--tane-border);
+    border-radius: 3px;
+    box-shadow: 0 6px 20px rgba(17,17,17,0.12);
+}
+.tane-container lightning-combobox .slds-dropdown::-webkit-scrollbar { width: 4px; }
+.tane-container lightning-combobox .slds-dropdown::-webkit-scrollbar-track { background: var(--tane-cream); }
+.tane-container lightning-combobox .slds-dropdown::-webkit-scrollbar-thumb {
+    background: var(--tane-red);
+    border-radius: 10px;
+}
+.tane-container lightning-combobox .slds-listbox__option:hover {
+    background-color: var(--tane-red-ghost) !important;
+}
+.tane-container lightning-combobox .slds-listbox__option[aria-selected="true"] {
+    background-color: var(--tane-red-ghost) !important;
+    color: var(--tane-red) !important;
+    font-weight: 600;
+}
+
+/* ============================================================
+   INPUTS — Labels finos y focus en rojo
+   ============================================================ */
+.tane-container .slds-form-element__label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: var(--tane-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+.tane-container .slds-input:focus,
+.tane-container .slds-combobox__input:focus,
+.tane-container .slds-textarea:focus {
+    border-color: var(--tane-red) !important;
+    box-shadow: 0 0 0 1px var(--tane-red-ghost);
+}
+
+/* Botones full width */
+.tane-btn-full,
+.tane-btn-full button { width: 100%; }

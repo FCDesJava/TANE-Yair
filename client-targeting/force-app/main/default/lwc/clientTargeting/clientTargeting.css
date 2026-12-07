@@ -1,0 +1,470 @@
+
+/* ============================================================
+   TANE MÉXICO — CLIENT TARGETING V2.0
+   Design System fiel al BrandBook oficial
+   Paleta: #79242F (Rojo TANE) · #FFFFFF · #111111 · #FAF9F8
+   México 1942 · Artesanía · Exclusividad · Calidad
+   ============================================================ */
+
+/* ── TOKENS DE MARCA ── */
+:host {
+    /* Paleta principal BrandBook */
+    --tane-red:            #79242F;
+    --tane-red-dark:       #5C1A22;
+    --tane-red-deeper:     #3E1018;
+    --tane-red-ghost:      #F9F0F1;
+    --tane-red-tint:       #EDCDD0;
+
+    /* Neutros editoriales */
+    --tane-black:          #111111;
+    --tane-charcoal:       #2C2A27;
+    --tane-ink:            #1A1715;
+    --tane-muted:          #767270;
+    --tane-stone:          #C8C4BC;
+    --tane-border:         #E8E4DF;
+    --tane-linen:          #EDE9E2;
+    --tane-cream:          #F5F3EE;
+    --tane-ivory:          #FAFAF7;
+    --tane-white:          #FFFFFF;
+
+    /* Verde inclusión (neutral, no compite con la marca) */
+    --tane-green:          #1D5C39;
+    --tane-green-bg:       #EAF3EE;
+    --tane-green-border:   #B8D9C5;
+
+    /* Transición global */
+    --tane-ease:           all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    /* ── SLDS HOOKS: Accordion ── */
+    --slds-c-accordion-heading-text-color:              var(--tane-black);
+    --slds-c-accordion-heading-font-weight:             600;
+    --slds-c-accordion-summary-color-background:        var(--tane-white);
+    --slds-c-accordion-summary-color-background-hover:  var(--tane-ivory);
+
+    /* ── SLDS HOOKS: Datatable ── */
+    --slds-c-datatable-color-background:                var(--tane-white);
+    --slds-c-datatable-header-color-background:         var(--tane-black);
+    --slds-c-datatable-header-color-text:               var(--tane-white);
+    --slds-c-datatable-row-color-background-hover:      var(--tane-red-ghost);
+    --slds-c-datatable-color-border:                    var(--tane-border);
+
+    /* ── SLDS HOOKS: Botones brand ── */
+    --slds-c-button-brand-color-background:             var(--tane-red);
+    --slds-c-button-brand-color-border:                 var(--tane-red);
+    --slds-c-button-brand-color-background-hover:       var(--tane-red-dark);
+    --slds-c-button-brand-color-border-hover:           var(--tane-red-dark);
+    --slds-c-button-brand-text-color:                   var(--tane-white);
+
+    /* ── SLDS HOOKS: Toggles ── */
+    --slds-c-checkbox-toggle-color-background-checked:  var(--tane-red);
+}
+
+/* ============================================================
+   BASE & CONTENEDOR
+   ============================================================ */
+.tane-container {
+    background-color: var(--tane-cream);
+    min-height: 100vh;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: var(--tane-charcoal);
+    letter-spacing: 0.1px;
+}
+
+/* ============================================================
+   HEADER — Estilo BrandBook: franja roja lateral + editorial
+   ============================================================ */
+.tane-header {
+    background: var(--tane-white) !important;
+    border: none !important;
+    border-left: 5px solid var(--tane-red) !important;
+    box-shadow: 0 2px 16px rgba(17, 17, 17, 0.06) !important;
+    padding: 1.25rem 1.5rem !important;
+    border-radius: 0 3px 3px 0;
+}
+
+.tane-subtitle {
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: var(--tane-red);
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    display: block;
+}
+
+.tane-title {
+    font-size: 1.45rem !important;
+    font-weight: 700 !important;
+    color: var(--tane-black) !important;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.tane-icon-header {
+    --slds-c-icon-color-foreground-default: var(--tane-red);
+    transition: var(--tane-ease);
+}
+.tane-header:hover .tane-icon-header {
+    transform: scale(1.06);
+}
+
+/* ============================================================
+   CARD PRINCIPAL DE FILTROS
+   ============================================================ */
+.tane-card-filters {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-border) !important;
+    border-radius: 3px;
+    box-shadow: 0 1px 8px rgba(17, 17, 17, 0.05);
+    transition: var(--tane-ease);
+}
+.tane-card-filters:hover {
+    box-shadow: 0 6px 24px rgba(121, 36, 47, 0.07);
+}
+
+/* Subtítulos de bloque interno */
+.tane-block-subtitle {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--tane-black);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--tane-black);
+    padding-bottom: 5px;
+    margin-bottom: 14px;
+    transition: var(--tane-ease);
+}
+.tane-card-filters:hover .tane-block-subtitle {
+    border-bottom-color: var(--tane-red);
+    color: var(--tane-red);
+}
+
+/* Títulos dentro de cajas */
+.tane-box-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--tane-charcoal);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+.tane-sub-heading {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--tane-charcoal);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* ============================================================
+   ACCORDION — Secciones con acento rojo al hover
+   ============================================================ */
+.tane-container lightning-accordion-section {
+    border-bottom: 1px solid var(--tane-linen);
+}
+
+/* ============================================================
+   SOB — Checkbox group horizontal
+   ============================================================ */
+.tane-sob-row .slds-checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.tane-sob-row .slds-checkbox__label {
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+
+/* ============================================================
+   BLOQUE INCLUSIÓN — Verde neutro BrandBook
+   ============================================================ */
+.tane-box-inclusion {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-green-border);
+    border-top: 4px solid var(--tane-green);
+    border-radius: 3px;
+    position: relative;
+    transition: var(--tane-ease);
+    padding-left: 1rem !important;
+}
+.tane-box-inclusion:hover {
+    border-color: var(--tane-green);
+    border-top-color: var(--tane-green);
+    box-shadow: 0 4px 16px rgba(29, 92, 57, 0.08);
+}
+.tane-box-inclusion .tane-box-title {
+    color: var(--tane-green);
+}
+
+/* ============================================================
+   BLOQUE EXCLUSIÓN — Rojo TANE BrandBook
+   ============================================================ */
+.tane-box-exclusion {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-red-tint);
+    border-top: 4px solid var(--tane-red);
+    border-radius: 3px;
+    position: relative;
+    transition: var(--tane-ease);
+    padding-left: 1rem !important;
+}
+.tane-box-exclusion:hover {
+    border-color: var(--tane-red);
+    border-top-color: var(--tane-red);
+    box-shadow: 0 4px 16px rgba(121, 36, 47, 0.08);
+}
+.tane-box-exclusion .tane-box-title {
+    color: var(--tane-red);
+}
+
+/* ── Inputs dentro de cajas de inclusión ── */
+.tane-box-inclusion .slds-combobox__input:focus,
+.tane-box-inclusion .slds-input:focus {
+    border-color: var(--tane-green) !important;
+    box-shadow: 0 0 0 1px var(--tane-green-bg);
+}
+/* ── Inputs dentro de cajas de exclusión ── */
+.tane-box-exclusion .slds-combobox__input:focus,
+.tane-box-exclusion .slds-input:focus {
+    border-color: var(--tane-red) !important;
+    box-shadow: 0 0 0 1px var(--tane-red-ghost);
+}
+
+/* ============================================================
+   CONTACTABILIDAD — Cajas de actividad
+   ============================================================ */
+.tane-activity-box {
+    background: var(--tane-ivory);
+    border: 1px solid var(--tane-border);
+    border-radius: 3px;
+    height: 100%;
+    transition: var(--tane-ease);
+}
+.tane-activity-box:hover {
+    border-color: var(--tane-red);
+    background: var(--tane-white);
+}
+
+/* ============================================================
+   MONTOS — Panel financiero
+   ============================================================ */
+.tane-finance-container {
+    background: var(--tane-ivory);
+    border: 1px solid var(--tane-border);
+    border-left: 4px solid var(--tane-red);
+    border-radius: 3px;
+    transition: var(--tane-ease);
+}
+.tane-finance-container:hover {
+    background: var(--tane-white);
+    box-shadow: 0 4px 16px rgba(17, 17, 17, 0.05);
+}
+
+/* ============================================================
+   MAILING & CANALES — Omni boxes
+   ============================================================ */
+.tane-omni-box {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-border);
+    border-radius: 3px;
+    transition: var(--tane-ease);
+    height: 100%;
+}
+.tane-omni-box:hover {
+    box-shadow: 0 6px 18px rgba(17, 17, 17, 0.07);
+}
+
+/* Acento de color por canal */
+.email-box {
+    border-top: 4px solid var(--tane-red);
+}
+.whatsapp-box {
+    border-top: 4px solid #25D366;
+}
+
+/* ── Asset preview ── */
+.tane-asset-preview {
+    min-height: 100px;
+    background: var(--tane-cream);
+    border: 1px dashed var(--tane-border);
+    border-radius: 3px;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--tane-ease);
+}
+.tane-asset-preview:hover {
+    border-color: var(--tane-red);
+    background: var(--tane-ivory);
+}
+.tane-image-preview {
+    max-width: 100%;
+    max-height: 120px;
+    object-fit: contain;
+    border-radius: 2px;
+    transition: var(--tane-ease);
+}
+.tane-empty-asset {
+    text-align: center;
+    color: var(--tane-stone);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+/* ── Divider ── */
+.tane-divider {
+    border: none;
+    border-top: 1px solid var(--tane-linen);
+    margin: 1rem 0;
+}
+
+/* ============================================================
+   FOOTER DE ACCIONES — Botón full width
+   ============================================================ */
+.tane-button-main {
+    transition: var(--tane-ease);
+}
+.tane-btn-full,
+.tane-btn-full button {
+    width: 100%;
+    transition: var(--tane-ease);
+}
+
+/* ============================================================
+   SPINNER
+   ============================================================ */
+.tane-spinner-box {
+    text-align: center;
+    background: var(--tane-white);
+    border: 1px solid var(--tane-border);
+    border-radius: 3px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(17, 17, 17, 0.07);
+}
+.tane-spinner-text {
+    font-size: 0.8rem;
+    color: var(--tane-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 0.75rem;
+}
+
+/* ============================================================
+   DATATABLE — Tabla de resultados TANE
+   ============================================================ */
+.tane-table-card {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-border) !important;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(17, 17, 17, 0.05);
+    transition: var(--tane-ease);
+}
+.tane-table-card:hover {
+    box-shadow: 0 8px 28px rgba(17, 17, 17, 0.08);
+}
+
+/* Título de la tabla */
+.tane-table-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--tane-black);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Wrapper con scroll horizontal suave */
+.tane-datatable-wrapper {
+    overflow-x: auto;
+}
+
+/* ============================================================
+   EMPTY STATE — Elegante y editorial
+   ============================================================ */
+.tane-empty-state {
+    font-size: 0.85rem;
+    color: var(--tane-muted);
+    letter-spacing: 0.5px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   COMBOBOX — Fix crítico para listas largas (hasta 30 items)
+   Permite scroll interno sin overflow en el shadow DOM
+   ============================================================ */
+.tane-container lightning-combobox .slds-dropdown {
+    max-height: 240px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--tane-border);
+    border-radius: 3px;
+    box-shadow: 0 4px 16px rgba(17, 17, 17, 0.1);
+}
+
+/* Scrollbar estilizada para los dropdowns */
+.tane-container lightning-combobox .slds-dropdown::-webkit-scrollbar {
+    width: 5px;
+}
+.tane-container lightning-combobox .slds-dropdown::-webkit-scrollbar-track {
+    background: var(--tane-cream);
+}
+.tane-container lightning-combobox .slds-dropdown::-webkit-scrollbar-thumb {
+    background: var(--tane-red);
+    border-radius: 10px;
+}
+
+/* Items del dropdown */
+.tane-container lightning-combobox .slds-listbox__item .slds-media__figure--right {
+    color: var(--tane-red);
+}
+.tane-container lightning-combobox .slds-listbox__option:hover {
+    background-color: var(--tane-red-ghost) !important;
+}
+.tane-container lightning-combobox .slds-listbox__option[aria-selected="true"] {
+    background-color: var(--tane-red-ghost) !important;
+    color: var(--tane-red) !important;
+    font-weight: 600;
+}
+
+/* ============================================================
+   LABELS DE CAMPOS — Tipografía fine editorial
+   ============================================================ */
+.tane-container .slds-form-element__label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--tane-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+
+/* ============================================================
+   INPUTS — Focus con acento TANE
+   ============================================================ */
+.tane-container .slds-input:focus,
+.tane-container .slds-combobox__input:focus,
+.tane-container .slds-textarea:focus {
+    border-color: var(--tane-red) !important;
+    box-shadow: 0 0 0 1px var(--tane-red-ghost);
+    outline: none;
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile boutique
+   ============================================================ */
+@media (max-width: 768px) {
+    .tane-header {
+        border-left-width: 4px !important;
+        padding: 1rem !important;
+    }
+    .tane-title {
+        font-size: 1.1rem !important;
+        letter-spacing: 1.5px;
+    }
+    .tane-box-inclusion,
+    .tane-box-exclusion {
+        padding: 0.875rem !important;
+    }
+}

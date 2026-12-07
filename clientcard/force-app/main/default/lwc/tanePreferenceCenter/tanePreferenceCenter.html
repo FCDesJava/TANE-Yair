@@ -1,0 +1,296 @@
+<template>
+    <div class="tane-wrapper">
+        <header class="site-header">
+            <div class="corner corner--tl"></div>
+            <div class="corner corner--tr"></div>
+            <div class="corner corner--bl"></div>
+            <div class="corner corner--br"></div>
+            <img src="/resource/tane_logo" alt="TANE Logo" class="brand-logo" if:true={logoExists}/>
+            <span class="brand-sub">Preference Center</span>
+            <div class="header-rule"></div>
+            <p class="header-desc">Su información y decisión, siempre bajo su control.</p>
+        </header>
+
+        <nav class="progress-bar-wrap">
+            <div class="progress-steps">
+                <template for:each={steps} for:item="step">
+                    <div key={step.id} class={step.className} data-step={step.id} onclick={handleStepClick}>
+                        <span class="step-num">{step.id}</span>
+                        <span class="step-text">{step.name}</span>
+                        <span class="step-badge">{step.badge}</span>
+                    </div>
+                </template>
+            </div>
+        </nav>
+
+        <main class="form-wrap">
+            <section class={panel1Class}>
+                <div class="sec-label"><span class="sec-num">01</span><h2 class="sec-title">Información Personal</h2><div class="sec-rule"></div></div>
+                
+                <div class="search-box mb" style="background: var(--crimson-lt); padding: 15px; border-radius: 4px; border: 1px solid var(--crimson);">
+                    <p style="font-family: var(--gotham); font-size: 0.7rem; color: var(--crimson); text-transform: uppercase; margin-bottom: 10px;">Búsqueda y Gestión (Saneamiento de Base)</p>
+                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                        <div class="field" style="flex-grow: 1; margin-bottom: 0; padding-top: 5px; min-width: 200px;">
+                            <input type="text" id="searchInput" data-id="searchTerm" value={searchTerm} oninput={handleSearchInput} placeholder="ID Ventane, Correo o Teléfono..."/>
+                        </div>
+                        <button class="btn-next" onclick={executeSearch} disabled={isSearchDisabled} style="min-height: 38px; padding: 10px 20px;">{searchBtnLabel}</button>
+                        <button class="btn-skip-to-privacy" onclick={clearForm} style="min-height: 38px; padding: 10px 15px;" title="Limpiar formulario e iniciar nueva captura">✕ Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="g2 mb">
+                    <div class="field"><input type="text" id="firstName" name="firstName" data-id="firstName" placeholder=" " value={preferences.firstName} onchange={handleInputChange} required/><label for="firstName">Nombre(s)</label></div>
+                    <div class="field"><input type="text" id="lastName" name="lastName" data-id="lastName" placeholder=" " value={preferences.lastName} onchange={handleInputChange} required/><label for="lastName">Apellidos</label></div>
+
+                    <div class="field-group">
+                        <div class="field field--lada">
+                            <input type="tel" id="lada" name="lada" data-id="lada" placeholder=" " maxlength="3" value={preferences.lada} onchange={handleInputChange}/>
+                            <label for="lada">Lada</label>
+                        </div>
+                        <div class="field field--phone">
+                            <input type="tel" id="phone" name="phone" data-id="phone" placeholder=" " value={preferences.phone} onchange={handleInputChange}/>
+                            <label for="phone">Teléfono</label>
+                        </div>
+                    </div>
+
+                    <div class="field"><input type="email" id="email" name="email" data-id="email" placeholder=" " value={preferences.email} onchange={handleInputChange} required/><label for="email">Correo Electrónico</label></div>
+                </div>
+
+                <div class="field field-notes mb">
+                    <textarea 
+                        id="notes" 
+                        name="notes" 
+                        data-id="notes" 
+                        placeholder=" " 
+                        value={preferences.notes}
+                        onchange={handleInputChange} 
+                        rows="2"
+                        class="custom-textarea"
+                    ></textarea>
+                    <label for="notes">Notas / Comentarios del Asesor (Opcional)</label>
+                </div>
+                
+                <div class="sec-label mt"><span class="sec-num">02</span><h2 class="sec-title">Rango de Edad</h2><div class="sec-rule"></div></div>
+                <div class="age-range-group mb">
+                    <button type="button" class={ageClass.range18_29} data-val="18-29" onclick={handleAgeSelect}><span class="age-btn-range">18 – 29</span></button>
+                    <button type="button" class={ageClass.range30_39} data-val="30-39" onclick={handleAgeSelect}><span class="age-btn-range">30 – 39</span></button>
+                    <button type="button" class={ageClass.range40_49} data-val="40-49" onclick={handleAgeSelect}><span class="age-btn-range">40 – 49</span></button>
+                    <button type="button" class={ageClass.range50_64} data-val="50-64" onclick={handleAgeSelect}><span class="age-btn-range">50 – 64</span></button>
+                    <button type="button" class={ageClass.range65_plus} data-val="65+" onclick={handleAgeSelect}><span class="age-btn-range">65 +</span></button>
+                </div>
+                
+                <div class="sec-label mt"><span class="sec-num">03</span><h2 class="sec-title">Fechas Importantes</h2><div class="sec-rule"></div></div>
+                <div class="g2 mb">
+                    <div class="field"><input type="date" id="birthday" name="birthday" data-id="birthday" value={preferences.birthday} onchange={handleInputChange}/><label for="birthday">Fecha de Nacimiento</label></div>
+                    <div class="field"><input type="date" id="anniversary" name="anniversary" data-id="anniversary" value={preferences.anniversary} onchange={handleInputChange}/><label for="anniversary">Aniversario Especial</label></div>
+                </div>
+
+                <div class="sec-label mt"><span class="sec-num">04</span><h2 class="sec-title">Boutique &amp; Talla <span style="font-family:var(--gotham);font-size:0.65rem;font-weight:300;color:var(--ink-light);letter-spacing:1px;font-style:normal;text-transform:uppercase;"> — Opcional</span></h2><div class="sec-rule"></div></div>
+                <div class="g2 mb">
+                    <div class="field">
+                        <select id="storePref" name="storePref" data-id="storePref" value={preferences.storePref} onchange={handleInputChange}>
+                            <option value="" disabled selected={isNoStoreSelected} hidden></option>
+                            <template for:each={sucursalOptions} for:item="sucursal">
+                                <option key={sucursal.value} value={sucursal.value}>{sucursal.label}</option>
+                            </template>
+                        </select>
+                        <label for="storePref">Boutique de Preferencia</label><span class="caret"></span>
+                    </div>
+                    
+                    <div class="field">
+                        <select id="ringSize" name="ringSize" data-id="ringSize" value={preferences.ringSize} onchange={handleInputChange}>
+                            <option value="" disabled selected={isNoRingSizeSelected} hidden></option>
+                            <template for:each={ringSizes} for:item="size">
+                                <option key={size.value} value={size.value}>{size.label}</option>
+                            </template>
+                        </select>
+                        <label for="ringSize">Talla de Anillo</label><span class="caret"></span>
+                    </div>
+                </div>
+
+                <div class="sec-label mt"><span class="sec-num">05</span><h2 class="sec-title">Datos Fiscales <span style="font-family:var(--gotham);font-size:0.65rem;font-weight:300;color:var(--ink-light);letter-spacing:1px;font-style:normal;text-transform:uppercase;"> — VENTANE / Opcional</span></h2><div class="sec-rule"></div></div>
+                <button type="button" class="fiscal-toggle-btn" onclick={toggleFiscalSection}>{fiscalToggleLabel}</button>
+
+                <div class={fiscalSectionClass}>
+                    <div class="g2 mb mt">
+                        <div class="field"><input type="text" id="apellidoMaterno" name="apellidoMaterno" data-id="apellidoMaterno" placeholder=" " value={preferences.apellidoMaterno} onchange={handleInputChange}/><label for="apellidoMaterno">Apellido Materno</label></div>
+
+                        <div class="field">
+                            <select id="salutation" name="salutation" data-id="salutation" value={preferences.salutation} onchange={handleInputChange}>
+                                <option value="">C.</option>
+                                <option value="Sr.">Sr.</option>
+                                <option value="Sra.">Sra.</option>
+                                <option value="Srita.">Srita.</option>
+                            </select>
+                            <label for="salutation">Título</label><span class="caret"></span>
+                        </div>
+
+                        <div class="field">
+                            <select id="sexo" name="sexo" data-id="sexo" value={preferences.sexo} onchange={handleInputChange}>
+                                <option value="">Prefiero no decir</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                            </select>
+                            <label for="sexo">Sexo</label><span class="caret"></span>
+                        </div>
+
+                        <div class="field"><input type="text" id="rfc" name="rfc" data-id="rfc" maxlength="13" placeholder=" " value={preferences.rfc} onchange={handleInputChange}/><label for="rfc">RFC</label></div>
+
+                        <div class="field"><input type="text" id="street" name="street" data-id="street" placeholder=" " value={preferences.street} onchange={handleInputChange}/><label for="street">Calle</label></div>
+
+                        <div class="field-group">
+                            <div class="field field--lada"><input type="text" id="numExt" name="numExt" data-id="numExt" placeholder=" " value={preferences.numExt} onchange={handleInputChange}/><label for="numExt">Núm. Ext.</label></div>
+                            <div class="field field--phone"><input type="text" id="numInt" name="numInt" data-id="numInt" placeholder=" " value={preferences.numInt} onchange={handleInputChange}/><label for="numInt">Núm. Int.</label></div>
+                        </div>
+
+                        <div class="field"><input type="text" id="colonia" name="colonia" data-id="colonia" placeholder=" " value={preferences.colonia} onchange={handleInputChange}/><label for="colonia">Colonia</label></div>
+                        <div class="field"><input type="text" id="delegacion" name="delegacion" data-id="delegacion" placeholder=" " value={preferences.delegacion} onchange={handleInputChange}/><label for="delegacion">Delegación / Municipio</label></div>
+                        <div class="field"><input type="text" id="postalCode" name="postalCode" data-id="postalCode" placeholder=" " value={preferences.postalCode} onchange={handleInputChange}/><label for="postalCode">Código Postal</label></div>
+                        <div class="field"><input type="text" id="state" name="state" data-id="state" placeholder=" " value={preferences.state} onchange={handleInputChange}/><label for="state">Estado</label></div>
+                        <div class="field"><input type="text" id="country" name="country" data-id="country" placeholder=" " value={preferences.country} onchange={handleInputChange}/><label for="country">País</label></div>
+                        <div class="field"><input type="text" id="nacionalidad" name="nacionalidad" data-id="nacionalidad" placeholder=" " value={preferences.nacionalidad} onchange={handleInputChange}/><label for="nacionalidad">Nacionalidad</label></div>
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn-skip-to-privacy" onclick={skipToPrivacy}>Ir a Privacidad y Firmar →</button>
+                    <button class="btn-next" onclick={nextStep}>Continuar →</button>
+                </div>
+                <p class="optional-note">Los pasos 2 y 3 son opcionales — puede firmar en cualquier momento</p>
+            </section>
+
+            <section class={panel2Class}>
+                <div class="sec-label"><span class="sec-num">06</span><h2 class="sec-title">Canales de Contacto Autorizados</h2><div class="sec-rule"></div></div>
+                <div class={chClass.email}>
+                    <div><div class="toggle-label">Correo Electrónico</div><div class="toggle-note">Editoriales de diseño, colecciones exclusivas y estatus de piezas</div></div>
+                    <label class="switch"><input type="checkbox" id="chEmail" name="chEmail" data-id="chEmail" checked={preferences.chEmail} onchange={handleInputChange}/><span class="track"></span></label>
+                </div>
+                <div class={chClass.wa}>
+                    <div><div class="toggle-label">WhatsApp Concierge</div><div class="toggle-note">Interacción directa con su asesor privado de boutique</div></div>
+                    <label class="switch"><input type="checkbox" id="chWA" name="chWA" data-id="chWA" checked={preferences.chWA} onchange={handleInputChange}/><span class="track"></span></label>
+                </div>
+                <div class={chClass.phone}>
+                    <div><div class="toggle-label">Llamada Telefónica</div><div class="toggle-note">Invitaciones a experiencias de marca y preventas privadas</div></div>
+                    <label class="switch"><input type="checkbox" id="chPhone" name="chPhone" data-id="chPhone" checked={preferences.chPhone} onchange={handleInputChange}/><span class="track"></span></label>
+                </div>
+                <div class={chClass.sms}>
+                    <div><div class="toggle-label">SMS / Mensajes de Texto</div><div class="toggle-note">Recordatorios y confirmaciones de citas en boutique</div></div>
+                    <label class="switch"><input type="checkbox" id="chSMS" name="chSMS" data-id="chSMS" checked={preferences.chSMS} onchange={handleInputChange}/><span class="track"></span></label>
+                </div>
+
+                <div class="g2 mt">
+                    <div class="field">
+                        <select id="contactTime" name="contactTime" data-id="contactTime" value={preferences.contactTime} onchange={handleInputChange}>
+                            <option value="Indistinto">Indistinto</option>
+                            <option value="Mañana">Mañana (9:00 – 13:00)</option>
+                            <option value="Tarde">Tarde (14:00 – 18:00)</option>
+                            <option value="Noche">Noche (18:00 en adelante)</option>
+                        </select>
+                        <label for="contactTime">Horario de Contacto</label><span class="caret"></span>
+                    </div>
+                    <div class="field">
+                        <select id="contactFreq" name="contactFreq" data-id="contactFreq" value={preferences.contactFreq} onchange={handleInputChange}>
+                            <option value="Semanal">Semanal</option>
+                            <option value="Mensual">Mensual (Recomendado)</option>
+                            <option value="Quincenal">Quincenal</option>
+                            <option value="Solo Eventos">Solo Lanzamientos y Eventos</option>
+                        </select>
+                        <label for="contactFreq">Frecuencia</label><span class="caret"></span>
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button class="btn-back" onclick={prevStep}>← Atrás</button>
+                    <button class="btn-skip-to-privacy" onclick={skipToPrivacy}>Ir a Privacidad y Firmar →</button>
+                    <button class="btn-next" onclick={nextStep}>Continuar →</button>
+                </div>
+            </section>
+
+            <section class={panel3Class}>
+                <div class="sec-label"><span class="sec-num">07</span><h2 class="sec-title">Universos de Interés</h2><div class="sec-rule"></div></div>
+                <div class="g-auto mb">
+                    <label class={intClass.plata}><input type="checkbox" name="intPlata" data-id="intPlata" checked={preferences.intPlata} onchange={handleToggleInterest}><span class="check-box"></span>Joyería en Plata</label>
+                    <label class={intClass.oro}><input type="checkbox" name="intOro" data-id="intOro" checked={preferences.intOro} onchange={handleToggleInterest}><span class="check-box"></span>Alta Joyería Oro</label>
+                    <label class={intClass.objetos}><input type="checkbox" name="intObjetos" data-id="intObjetos" checked={preferences.intObjetos} onchange={handleToggleInterest}><span class="check-box"></span>Arte y Objetos Casa</label>
+                    <label class={intClass.ediciones}><input type="checkbox" name="intEdiciones" data-id="intEdiciones" checked={preferences.intEdiciones} onchange={handleToggleInterest}><span class="check-box"></span>Piezas de Colección</label>
+                    <label class={intClass.regalos}><input type="checkbox" name="intRegalos" data-id="intRegalos" checked={preferences.intRegalos} onchange={handleToggleInterest}><span class="check-box"></span>Regalos &amp; Ceremonias</label>
+                    <label class={intClass.boda}><input type="checkbox" name="intBoda" data-id="intBoda" checked={preferences.intBoda} onchange={handleToggleInterest}><span class="check-box"></span>Joyería Nupcial</label>
+                </div>
+
+                <div class="sec-label mt"><span class="sec-num">08</span><h2 class="sec-title">Ocasiones de Compra</h2><div class="sec-rule"></div></div>
+                <div class="g-auto mb">
+                    <label class={occClass.autoregalo}><input type="checkbox" name="occAutoregalo" data-id="occAutoregalo" checked={preferences.occAutoregalo} onchange={handleToggleInterest}><span class="check-box"></span>Autoregalo</label>
+                    <label class={occClass.regalo}><input type="checkbox" name="occRegalo" data-id="occRegalo" checked={preferences.occRegalo} onchange={handleToggleInterest}><span class="check-box"></span>Regalo a Terceros</label>
+                    <label class={occClass.inversion}><input type="checkbox" name="occInversion" data-id="occInversion" checked={preferences.occInversion} onchange={handleToggleInterest}><span class="check-box"></span>Inversión / Colección</label>
+                    <label class={occClass.ocasion}><input type="checkbox" name="occOcasion" data-id="occOcasion" checked={preferences.occOcasion} onchange={handleToggleInterest}><span class="check-box"></span>Ocasión Especial</label>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn-back" onclick={prevStep}>← Atrás</button>
+                    <button class="btn-skip-to-privacy" onclick={skipToPrivacy}>Ir a Privacidad y Firmar →</button>
+                    <button class="btn-next" onclick={nextStep}>Continuar →</button>
+                </div>
+            </section>
+
+            <section class={panel4Class}>
+                <div class="sec-label"><span class="sec-num">09</span><h2 class="sec-title">Aviso de Privacidad</h2><div class="sec-rule"></div></div>
+                <div class="privacy-block">
+                    <p class="privacy-block-title">LFPDPPP — Ley Federal de Protección de Datos Personales en Posesión de los Particulares</p>
+                    <p><strong style="font-family:var(--gotham);font-size:0.78rem;font-weight:500;">TANE, S.A. de C.V.</strong>, con domicilio en Masaryk 430, Polanco, Miguel Hidalgo, C.P. 11560, Ciudad de México, es responsable del tratamiento de sus datos personales conforme a lo establecido en la legislación mexicana vigente.</p>
+                    <p style="margin-top:10px;">Los datos recabados serán tratados de forma cifrada bajo estándares internacionales con las finalidades primarias de: personalización de la experiencia de servicio, gestión de la relación comercial y fidelización. No serán transmitidos a terceros sin su consentimiento expreso, salvo los casos previstos por la Ley.</p>
+                    
+                    <p style="margin-top:16px;font-family:var(--gotham);font-size:0.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:500;">Sus Derechos ARCO</p>
+                    <ul class="arco-list">
+                        <li><span class="arco-term">Acceso</span> — Conocer qué datos personales tenemos y cómo los utilizamos</li>
+                        <li><span class="arco-term">Rectificación</span> — Solicitar corrección de datos inexactos</li>
+                        <li><span class="arco-term">Cancelación</span> — Pedir la supresión de sus datos de nuestra base</li>
+                        <li><span class="arco-term">Oposición</span> — Oponerse al tratamiento para fines específicos</li>
+                    </ul>
+                    
+                    <div class="privacy-check-row" onclick={togglePrivacy}>
+                        <div class={privacyVisualClass}></div>
+                        <p class="privacy-check-text">He leído y consiento el tratamiento de mis datos personales conforme al Aviso de Privacidad de TANE, S.A. de C.V.</p>
+                    </div>
+                </div>
+
+                <div class="sec-label"><span class="sec-num">10</span><h2 class="sec-title">Firma Autógrafa Digital</h2><div class="sec-rule"></div></div>
+                <div class="sig-section">
+                    <div class="signature-canvas-wrap">
+                        <canvas class="sig-canvas"></canvas>
+                        <div class={placeholderClass}>Firme dentro de este recuadro</div>
+                    </div>
+                    <div class="sig-actions">
+                        <button class="sig-btn" onclick={clearSignature}>Limpiar panel</button>
+                    </div>
+                </div>
+
+                <div class="privacy-links-row">
+                    <a href={privacyNoticeUrl} target="_blank" rel="noopener noreferrer">Ver Aviso de Privacidad completo</a>
+                    <span class="link-sep">·</span>
+                    <a href={termsUrl} target="_blank" rel="noopener noreferrer">Términos y Condiciones</a>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn-back" onclick={backFromPrivacy}>← Atrás</button>
+                    <button class="btn-skip-to-privacy" onclick={clearForm}>Cancelar / Limpiar</button>
+                    <button class="btn-submit" onclick={handleSubmit}>Guardar y Firmar</button>
+                </div>
+            </section>
+
+            <section class={successClass}>
+                <div class="success-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#701e2e" stroke-width="1.5"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                <h2>Su perfil ha sido guardado con éxito.</h2>
+                <p>Agradecemos su tiempo.<br>Sus datos y su privacidad están resguardados bajo nuestros más altos estándares.</p>
+                <div class="success-ref">ID Transacción: {transactionId}</div>
+                
+                <div class="btn-row" style="justify-content: center; margin-top: 40px;">
+                    <button class="btn-next" onclick={clearForm}>Registrar Nuevo Cliente</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="compliance-badges"><span class="badge">LFPDPPP Compliant</span><span class="badge">Encrypted Data Core</span><span class="badge">Derechos ARCO Habilitados</span></div>
+            <p>© TANE · Operaciones CRM Digitales</p>
+        </footer>
+    </div>
+</template>

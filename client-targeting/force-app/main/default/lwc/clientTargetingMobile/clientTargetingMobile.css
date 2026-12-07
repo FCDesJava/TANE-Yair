@@ -1,0 +1,357 @@
+/* ============================================================
+   TANE MÉXICO — CLIENT TARGETING MOBILE
+   Diseñado exclusivamente para Salesforce Mobile App (iOS/Android)
+   Paleta: #79242F · #FFFFFF · #111111 · #F2EFE8
+   ============================================================ */
+
+:host {
+    --tane-red:            #79242F;
+    --tane-red-dark:       #5C1A22;
+    --tane-red-ghost:      #F9F0F1;
+    --tane-black:          #111111;
+    --tane-charcoal:       #2C2A27;
+    --tane-muted:          #767270;
+    --tane-border:         #E8E4DF;
+    --tane-linen:          #EDE9E2;
+    --tane-cream:          #F2EFE8;
+    --tane-ivory:          #F8F6F2;
+    --tane-white:          #FFFFFF;
+    --tane-green:          #1D5C39;
+
+    /* Toggle / checkbox con acento de marca */
+    --slds-c-checkbox-toggle-color-background-checked: var(--tane-red);
+    --slds-c-button-brand-color-background: var(--tane-red);
+    --slds-c-button-brand-color-border: var(--tane-red);
+    --slds-c-button-brand-color-background-hover: var(--tane-red-dark);
+}
+
+/* ============================================================
+   CONTENEDOR BASE
+   ============================================================ */
+.tane-mobile-container {
+    background-color: var(--tane-cream);
+    min-height: 100vh;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: var(--tane-charcoal);
+    padding: 0.5rem;
+    padding-bottom: 2rem;
+}
+
+/* ============================================================
+   HEADER COMPACTO
+   ============================================================ */
+.tane-m-header {
+    background: var(--tane-white);
+    border-left: 4px solid var(--tane-red);
+    border-radius: 0 3px 3px 0;
+    padding: 0.875rem 1rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 1px 6px rgba(17, 17, 17, 0.06);
+}
+.tane-m-subtitle {
+    font-size: 0.55rem;
+    font-weight: 600;
+    color: var(--tane-red);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+.tane-m-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--tane-black);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   ACORDEÓN DE FILTROS — cerrado por defecto
+   ============================================================ */
+.tane-m-accordion {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-border);
+    border-radius: 3px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+}
+
+.tane-m-field {
+    margin-bottom: 0.875rem;
+}
+
+.tane-m-subhead {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--tane-red);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0.75rem 0 0.5rem 0;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--tane-linen);
+}
+
+.tane-m-toggle {
+    margin-bottom: 0.625rem;
+}
+
+.tane-m-checkbox {
+    margin-bottom: 0.5rem;
+}
+
+/* ── Touch target mínimo para toggles/checkboxes (Apple HIG 44px) ── */
+.tane-m-toggle,
+.tane-m-checkbox {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+}
+
+/* ============================================================
+   COMBOBOX — Fix crítico iOS: max-height 180px contra teclado virtual
+   ============================================================ */
+.tane-mobile-container lightning-combobox .slds-dropdown {
+    max-height: 180px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--tane-border);
+    box-shadow: 0 4px 16px rgba(17, 17, 17, 0.12);
+}
+
+/* ============================================================
+   BOTÓN DE BÚSQUEDA — fijo y full-width
+   ============================================================ */
+.tane-m-search-bar {
+    margin-bottom: 0.75rem;
+}
+
+.tane-m-btn-full {
+    width: 100%;
+    display: block;
+}
+.tane-m-btn-full button {
+    width: 100%;
+    min-height: 2.75rem;
+}
+
+.tane-m-btn-search button {
+    min-height: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   SPINNER
+   ============================================================ */
+.tane-m-spinner-box {
+    text-align: center;
+    background: var(--tane-white);
+    border: 1px solid var(--tane-border);
+    border-radius: 3px;
+    padding: 2rem 1rem;
+    position: relative;
+    min-height: 120px;
+}
+.tane-m-spinner-text {
+    font-size: 0.72rem;
+    color: var(--tane-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 3.5rem;
+    text-align: center;
+}
+
+/* ============================================================
+   RESULTADOS — Header con contador
+   ============================================================ */
+.tane-m-results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.25rem;
+    margin-bottom: 0.25rem;
+}
+.tane-m-results-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--tane-black);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+.tane-m-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tane-red);
+    color: var(--tane-white);
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    padding: 0 0.5rem;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.tane-m-empty-state {
+    text-align: center;
+    background: var(--tane-white);
+    border: 1px dashed var(--tane-border);
+    border-radius: 3px;
+    padding: 2rem 1rem;
+    color: var(--tane-muted);
+    font-size: 0.8rem;
+    font-style: italic;
+}
+.tane-m-empty-icon {
+    background-color: #e5e7eb;
+    padding: 0.75rem;
+    border-radius: 50%;
+    margin-bottom: 0.75rem;
+}
+
+/* ============================================================
+   CARD LIST — Reemplazo de lightning-datatable
+   ============================================================ */
+.tane-m-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.tane-m-client-card {
+    background: var(--tane-white);
+    border: 1px solid var(--tane-border);
+    border-radius: 4px;
+    padding: 0.875rem;
+}
+.tane-m-client-card:active {
+    background: var(--tane-red-ghost);
+}
+
+.tane-m-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.tane-m-client-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--tane-red);
+    text-decoration: none;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tane-m-sob-badge {
+    font-size: 0.58rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--tane-white);
+    background: var(--tane-charcoal);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.tane-m-card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.tane-m-meta {
+    display: flex;
+    flex-direction: column;
+}
+.tane-m-meta-label {
+    font-size: 0.56rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--tane-muted);
+    margin-bottom: 1px;
+}
+.tane-m-meta-value {
+    font-size: 0.75rem;
+    color: var(--tane-charcoal);
+    font-weight: 500;
+}
+
+.tane-m-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--tane-linen);
+    gap: 0.75rem;
+}
+
+.tane-m-amount {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--tane-black);
+}
+
+/* ── Botón WhatsApp nativo (button, no <a>, para mejor control en mobile app) ── */
+.tane-m-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #25D366;
+    color: var(--tane-white);
+    font-size: 0.7rem;
+    font-weight: 600;
+    border: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    min-height: 2.25rem;
+    flex-shrink: 0;
+}
+.tane-m-wa-btn:active {
+    background: #1EB356;
+}
+.tane-m-wa-btn:disabled {
+    background: var(--tane-border);
+    color: var(--tane-muted);
+}
+
+/* ============================================================
+   LOAD MORE — Botón explícito de paginación
+   ============================================================ */
+.tane-m-load-more {
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================================
+   ASSET PREVIEW (WhatsApp Library)
+   ============================================================ */
+.tane-m-asset-preview {
+    text-align: center;
+    background: var(--tane-cream);
+    border: 1px dashed var(--tane-border);
+    border-radius: 3px;
+    padding: 0.75rem;
+    margin-bottom: 0.875rem;
+}
+.tane-m-image-preview {
+    max-width: 100%;
+    max-height: 100px;
+    object-fit: contain;
+}
+.tane-m-asset-name {
+    font-size: 0.7rem;
+    color: var(--tane-muted);
+    margin-top: 0.4rem;
+}

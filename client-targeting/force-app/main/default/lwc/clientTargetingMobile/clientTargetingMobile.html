@@ -1,0 +1,305 @@
+<template>
+    <div class="tane-mobile-container">
+
+        <!-- ══════════════════════════════════════ HEADER COMPACTO -->
+        <div class="tane-m-header">
+            <p class="tane-m-subtitle">TANE MÉXICO</p>
+            <h1 class="tane-m-title">Clienteling Mobile</h1>
+        </div>
+
+        <!-- ══════════════════════════════════════ FILTROS (ACORDEÓN CERRADO) -->
+        <lightning-accordion
+            active-section-name={activeSectionName}
+            onsectiontoggle={handleSectionToggle}
+            class="tane-m-accordion">
+
+            <!-- ── 1. Cliente ── -->
+            <lightning-accordion-section name="cliente" label="Datos del Cliente">
+                <div class="tane-m-field">
+                    <lightning-combobox
+                        name="boutique"
+                        label="Boutique"
+                        value={filters.boutique}
+                        options={boutiqueOptions}
+                        onchange={handleBoutiqueChange}
+                        placeholder="Selecciona boutique...">
+                    </lightning-combobox>
+                </div>
+                <div class="tane-m-field">
+                    <lightning-combobox
+                        name="vendedor"
+                        label="Asesor de Venta"
+                        value={filters.vendedor}
+                        options={vendedorOptions}
+                        onchange={handleInputChange}
+                        placeholder="Selecciona asesor...">
+                    </lightning-combobox>
+                </div>
+                <div class="tane-m-field">
+                    <lightning-input
+                        type="text"
+                        name="nombre"
+                        label="Nombre(s)"
+                        value={filters.nombre}
+                        onchange={handleInputChange}>
+                    </lightning-input>
+                </div>
+                <div class="tane-m-field">
+                    <lightning-input
+                        type="text"
+                        name="apellido"
+                        label="Apellido(s)"
+                        value={filters.apellido}
+                        onchange={handleInputChange}>
+                    </lightning-input>
+                </div>
+                <div class="tane-m-field">
+                    <lightning-checkbox-group
+                        name="sob"
+                        label="Segmentos SOB"
+                        options={sobOptions}
+                        value={filters.sob}
+                        onchange={handleSobChange}>
+                    </lightning-checkbox-group>
+                </div>
+                <div class="tane-m-field">
+                    <lightning-input
+                        type="search"
+                        name="emailSearch"
+                        label="Email (contiene)"
+                        value={filters.emailSearch}
+                        onchange={handleInputChange}>
+                    </lightning-input>
+                </div>
+                <div class="tane-m-field">
+                    <lightning-input
+                        type="search"
+                        name="phoneSearch"
+                        label="Teléfono (contiene)"
+                        value={filters.phoneSearch}
+                        onchange={handleInputChange}>
+                    </lightning-input>
+                </div>
+                <div class="tane-m-field">
+                    <lightning-combobox
+                        name="activeEngagementValue"
+                        label="Engagement Status"
+                        value={filters.activeEngagementValue}
+                        options={engagementStatusOptions}
+                        onchange={handleInputChange}>
+                    </lightning-combobox>
+                </div>
+            </lightning-accordion-section>
+
+            <!-- ── 2. Contactabilidad ── -->
+            <lightning-accordion-section name="contacto" label="Contactabilidad">
+                <h4 class="tane-m-subhead">Consentimiento</h4>
+                <lightning-input
+                    type="toggle"
+                    label="Email Opt-In"
+                    name="emailValido"
+                    checked={stateButtons.emailValido}
+                    message-toggle-active="Sí"
+                    message-toggle-inactive="No"
+                    onchange={toggleStateButton}
+                    class="tane-m-toggle">
+                </lightning-input>
+                <lightning-input
+                    type="toggle"
+                    label="Acepta ser Contactado"
+                    name="aceptaContacto"
+                    checked={stateButtons.aceptaContacto}
+                    message-toggle-active="Sí"
+                    message-toggle-inactive="No"
+                    onchange={toggleStateButton}
+                    class="tane-m-toggle">
+                </lightning-input>
+                <lightning-input
+                    type="toggle"
+                    label="No Contactar"
+                    name="noContactar"
+                    checked={stateButtons.noContactar}
+                    message-toggle-active="Sí"
+                    message-toggle-inactive="No"
+                    onchange={toggleStateButton}
+                    class="tane-m-toggle">
+                </lightning-input>
+
+                <h4 class="tane-m-subhead">Sin Actividad</h4>
+                <lightning-input
+                    type="checkbox"
+                    label="Sin contacto en 3 meses"
+                    name="sinContacto3"
+                    checked={stateButtons.sinContacto3}
+                    onchange={handleQuickFilter}
+                    class="tane-m-checkbox">
+                </lightning-input>
+                <lightning-input
+                    type="checkbox"
+                    label="Sin contacto en 6 meses"
+                    name="sinContacto6"
+                    checked={stateButtons.sinContacto6}
+                    onchange={handleQuickFilter}
+                    class="tane-m-checkbox">
+                </lightning-input>
+                <lightning-input
+                    type="checkbox"
+                    label="Sin contacto en 9 meses"
+                    name="sinContacto9"
+                    checked={stateButtons.sinContacto9}
+                    onchange={handleQuickFilter}
+                    class="tane-m-checkbox">
+                </lightning-input>
+            </lightning-accordion-section>
+
+            <!-- ── 3. WhatsApp Assets ── -->
+            <lightning-accordion-section name="whatsapp" label="WhatsApp — Archivos">
+                <div class="tane-m-field">
+                    <lightning-combobox
+                        name="selectedLibraryId"
+                        label="Biblioteca de Archivos"
+                        value={selectedLibraryId}
+                        options={libraryOptions}
+                        onchange={handleLibraryChange}
+                        placeholder="Selecciona biblioteca...">
+                    </lightning-combobox>
+                </div>
+                <div class="tane-m-field">
+                    <lightning-input
+                        type="search"
+                        name="assetSearch"
+                        label="Buscar Archivo"
+                        value={assetSearchKeyword}
+                        onchange={handleAssetSearch}>
+                    </lightning-input>
+                </div>
+                <template if:true={assetOptions.length}>
+                    <div class="tane-m-field">
+                        <lightning-combobox
+                            name="assetSelect"
+                            label="Seleccionar Archivo"
+                            options={assetOptions}
+                            onchange={handleAssetSelect}
+                            placeholder="Elige un asset...">
+                        </lightning-combobox>
+                    </div>
+                </template>
+                <template if:true={selectedAssetUrl}>
+                    <div class="tane-m-asset-preview">
+                        <img src={selectedAssetUrl} alt="Preview" class="tane-m-image-preview" />
+                        <p class="tane-m-asset-name">{selectedAssetName}</p>
+                    </div>
+                </template>
+                <lightning-button
+                    label="Descargar Asset"
+                    variant="brand"
+                    icon-name="utility:download"
+                    onclick={handleDownload}
+                    disabled={isDownloadDisabled}
+                    class="tane-m-btn-full">
+                </lightning-button>
+            </lightning-accordion-section>
+
+        </lightning-accordion>
+
+        <!-- ══════════════════════════════════════ BOTÓN DE BÚSQUEDA -->
+        <div class="tane-m-search-bar">
+            <lightning-button
+                label="Buscar Clientes"
+                variant="brand"
+                icon-name="utility:search"
+                onclick={handleSearch}
+                disabled={isSearchDisabled}
+                class="tane-m-btn-full tane-m-btn-search">
+            </lightning-button>
+        </div>
+
+        <!-- ══════════════════════════════════════ SPINNER -->
+        <template if:true={isLoading}>
+            <div class="tane-m-spinner-box">
+                <lightning-spinner alternative-text="Buscando..." size="medium" variant="brand"></lightning-spinner>
+                <p class="tane-m-spinner-text">Calculando audiencia...</p>
+            </div>
+        </template>
+
+        <!-- ══════════════════════════════════════ RESULTADOS: CARD LIST -->
+        <template if:false={isLoading}>
+            <div class="tane-m-results-header">
+                <span class="tane-m-results-title">Clientes</span>
+                <template if:false={isTableEmpty}>
+                    <span class="tane-m-count-badge">{accountCount}</span>
+                </template>
+            </div>
+
+            <template if:true={isTableEmpty}>
+                <div class="tane-m-empty-state">
+                    <lightning-icon icon-name="utility:search" size="medium" variant="inverse" class="tane-m-empty-icon"></lightning-icon>
+                    <p>Sin registros. Ajusta los filtros y busca de nuevo.</p>
+                </div>
+            </template>
+
+            <template if:false={isTableEmpty}>
+                <div class="tane-m-card-list">
+                    <template for:each={accounts} for:item="acc">
+                        <div key={acc.id} class="tane-m-client-card">
+                            <div class="tane-m-card-header">
+                                <a href={acc.profileUrl} class="tane-m-client-name">{acc.name}</a>
+                                <span class="tane-m-sob-badge">{acc.sob}</span>
+                            </div>
+                            <div class="tane-m-card-body">
+                                <div class="tane-m-meta">
+                                    <span class="tane-m-meta-label">Boutique</span>
+                                    <span class="tane-m-meta-value">{acc.boutique}</span>
+                                </div>
+                                <div class="tane-m-meta">
+                                    <span class="tane-m-meta-label">Asesor</span>
+                                    <span class="tane-m-meta-value">{acc.owner}</span>
+                                </div>
+                                <div class="tane-m-meta">
+                                    <span class="tane-m-meta-label">Última Compra</span>
+                                    <lightning-formatted-date-time value={acc.lastPurchaseDate} year="numeric" month="short" day="2-digit" class="tane-m-meta-value"></lightning-formatted-date-time>
+                                </div>
+                                <div class="tane-m-meta">
+                                    <span class="tane-m-meta-label">Último Contacto</span>
+                                    <lightning-formatted-date-time value={acc.lastActivityDate} year="numeric" month="short" day="2-digit" class="tane-m-meta-value"></lightning-formatted-date-time>
+                                </div>
+                            </div>
+                            <div class="tane-m-card-footer">
+                                <lightning-formatted-number
+                                    value={acc.totalTransacciones}
+                                    format-style="currency"
+                                    currency-code="MXN"
+                                    class="tane-m-amount">
+                                </lightning-formatted-number>
+                                <button
+                                    class="tane-m-wa-btn"
+                                    data-id={acc.id}
+                                    data-link={acc.whatsappLink}
+                                    disabled={acc.isPhoneInvalid}
+                                    onclick={handleWhatsAppClick}>
+                                    <lightning-icon icon-name="utility:whatsapp" size="x-small"></lightning-icon>
+                                    <span>{acc.whatsappLabel}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- ── Load More: botón explícito, NO scroll infinito ── -->
+                <template if:true={hasMoreRecords}>
+                    <div class="tane-m-load-more">
+                        <lightning-button
+                            label={loadMoreLabel}
+                            variant="neutral"
+                            icon-name="utility:add"
+                            onclick={handleLoadMore}
+                            disabled={isLoadingMore}
+                            class="tane-m-btn-full">
+                        </lightning-button>
+                    </div>
+                </template>
+            </template>
+        </template>
+
+    </div>
+</template>

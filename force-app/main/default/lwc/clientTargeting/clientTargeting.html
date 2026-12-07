@@ -1,0 +1,275 @@
+<template>
+    <div class="tane-container slds-p-around_small">
+
+        <!-- ═══════════════════════════════════════════
+             HEADER — MAISON TANE
+        ════════════════════════════════════════════ -->
+        <div class="tane-header slds-m-bottom_medium">
+            <div class="slds-grid slds-grid_vertical-align-center">
+                <div class="slds-col slds-has-flexi-truncate">
+                    <p class="tane-subtitle">Tane México &nbsp;·&nbsp; Intelligence</p>
+                    <h1 class="tane-title">Audiencias Estratégicas</h1>
+                </div>
+                <div class="slds-col slds-no-flex">
+                    <lightning-button-group>
+                        <lightning-button 
+                            label="Generar Audiencia" 
+                            variant="brand" 
+                            icon-name="utility:search" 
+                            class="tane-button-main" 
+                            onclick={handleSearch}>
+                        </lightning-button>
+                        <lightning-button 
+                            label="Descargar CSV" 
+                            icon-name="utility:download" 
+                            class="tane-btn-download"
+                            onclick={exportToCSV}>
+                        </lightning-button>
+                    </lightning-button-group>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════
+             PERFIL DEL CLIENTE
+        ════════════════════════════════════════════ -->
+        <article class="slds-card slds-m-bottom_medium tane-card-profile">
+            <div class="slds-card__header tane-card-header">
+                <header class="slds-media slds-media_center">
+                    <div class="slds-media__figure">
+                        <lightning-icon icon-name="utility:user" size="x-small" style="--slds-c-icon-color-foreground: var(--tane-gold);"></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                        <h2 class="tane-card-header-title">Perfil &amp; Ubicación</h2>
+                    </div>
+                </header>
+            </div>
+            <div class="slds-card__body slds-card__body_inner">
+
+                <!-- Boutique + Vendedor -->
+                <span class="tane-section-label">Punto de Venta</span>
+                <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-combobox 
+                            name="boutique" 
+                            label="Boutique (Sucursal)" 
+                            placeholder="— Seleccionar —" 
+                            options={boutiqueOptions} 
+                            onchange={handleInputChange}>
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-combobox 
+                            name="vendedor" 
+                            label="Vendedor Responsable" 
+                            placeholder="— Seleccionar —" 
+                            options={vendedorOptions} 
+                            onchange={handleInputChange}>
+                        </lightning-combobox>
+                    </div>
+                </div>
+
+                <!-- Datos personales -->
+                <span class="tane-section-label">Datos del Cliente</span>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                        <lightning-input name="nombre" label="Nombre" placeholder="Buscar..." onchange={handleInputChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                        <lightning-input name="apellido" label="Apellido" placeholder="Buscar..." onchange={handleInputChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                        <lightning-combobox name="sob" label="Segmento SOB" options={sobOptions} onchange={handleInputChange}></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                        <lightning-combobox name="sexo" label="Género" options={sexoOptions} onchange={handleInputChange}></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-top_x-small">
+                        <lightning-combobox name="nacionalidad" label="Nacionalidad" options={nacOptions} onchange={handleInputChange}></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-top_x-small">
+                        <lightning-combobox name="mesCumple" label="Mes de Cumpleaños" options={mesOptions} onchange={handleInputChange}></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-top_x-small">
+                        <lightning-combobox name="aceptaContactado" label="Contactabilidad WhatsApp (Opt-In)" options={contactOptions} onchange={handleInputChange}></lightning-combobox>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- ═══════════════════════════════════════════
+             CRITERIOS DE PRODUCTO — INCLUSIÓN / EXCLUSIÓN
+        ════════════════════════════════════════════ -->
+        <div class="slds-grid slds-wrap slds-gutters">
+
+            <!-- INCLUSIÓN -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-m-bottom_medium">
+                <div class="slds-box tane-box-inc h-100">
+
+                    <div class="tane-box-header-inc">
+                        <lightning-icon icon-name="utility:check" size="x-small" variant="inverse" class="slds-m-right_small"></lightning-icon>
+                        <div>
+                            <span class="tane-inc-eyebrow">Segmentación positiva</span>
+                            <h3 class="tane-text-inc">Criterio de Inclusión &mdash; Compró</h3>
+                        </div>
+                    </div>
+
+                    <div class="slds-p-top_medium">
+
+                        <!-- Periodo -->
+                        <div class="tane-date-fields-wrapper">
+                            <span class="tane-date-label">Ventana temporal de compra</span>
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col">
+                                    <lightning-input type="date" name="hasStart" label="Desde" onchange={handleInputChange}></lightning-input>
+                                </div>
+                                <div class="slds-col">
+                                    <lightning-input type="date" name="hasEnd" label="Hasta" onchange={handleInputChange}></lightning-input>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Producto -->
+                        <div class="slds-grid slds-gutters slds-m-bottom_small">
+                            <div class="slds-col slds-size_2-of-3">
+                                <lightning-input name="hasProdName" label="Nombre del Producto" onchange={handleInputChange}></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3">
+                                <lightning-input name="hasSku" label="SKU / Código" onchange={handleInputChange}></lightning-input>
+                            </div>
+                        </div>
+
+                        <!-- ADN de Producto -->
+                        <div class="tane-dna-grid">
+                            <p class="tane-dna-label-inc">ADN de Producto</p>
+                            <div class="slds-grid slds-wrap slds-gutters">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox name="hasUniv" label="Universo" options={univOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox name="hasCol" label="Colección" options={colOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox name="hasCat" label="Categoría" options={catOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox name="hasFam" label="Familia" options={famOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox name="hasMet" label="Metal" options={metOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox name="hasPie" label="Piedra" options={pieOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-combobox name="hasEje" label="Eje" options={ejeOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXCLUSIÓN -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-m-bottom_medium">
+                <div class="slds-box tane-box-exc h-100">
+
+                    <div class="tane-box-header-exc">
+                        <lightning-icon icon-name="utility:close" size="x-small" variant="inverse" class="slds-m-right_small"></lightning-icon>
+                        <div>
+                            <span class="tane-exc-eyebrow">Segmentación negativa</span>
+                            <h3 class="tane-text-exc">Criterio de Exclusión &mdash; No Mostrar</h3>
+                        </div>
+                    </div>
+
+                    <div class="slds-p-top_medium">
+
+                        <!-- Periodo -->
+                        <div class="tane-date-fields-wrapper">
+                            <span class="tane-date-label">Ventana temporal a excluir</span>
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col">
+                                    <lightning-input type="date" name="notStart" label="Desde" onchange={handleInputChange}></lightning-input>
+                                </div>
+                                <div class="slds-col">
+                                    <lightning-input type="date" name="notEnd" label="Hasta" onchange={handleInputChange}></lightning-input>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Producto -->
+                        <div class="slds-grid slds-gutters slds-m-bottom_small">
+                            <div class="slds-col slds-size_2-of-3">
+                                <lightning-input name="notProdName" label="Nombre del Producto" onchange={handleInputChange}></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3">
+                                <lightning-input name="notSku" label="SKU / Código" onchange={handleInputChange}></lightning-input>
+                            </div>
+                        </div>
+
+                        <!-- ADN de Producto -->
+                        <div class="tane-dna-grid">
+                            <p class="tane-dna-label-exc">ADN de Producto</p>
+                            <div class="slds-grid slds-wrap slds-gutters">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox name="notUniv" label="Universo" options={univOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox name="notCol" label="Colección" options={colOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox name="notCat" label="Categoría" options={catOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox name="notFam" label="Familia" options={famOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox name="notMet" label="Metal" options={metOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox name="notPie" label="Piedra" options={pieOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-combobox name="notEje" label="Eje" options={ejeOptions} onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════
+             TABLA DE RESULTADOS
+        ════════════════════════════════════════════ -->
+        <div class="tane-table-container slds-m-top_medium">
+
+            <div class="tane-table-header">
+                <h2 class="tane-table-title">Audiencia Resultante</h2>
+                <span class="tane-results-count">{accounts.length} clientes seleccionados</span>
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="tane-loading-wrapper">
+                    <lightning-spinner size="medium" variant="brand" alternative-text="Procesando segmentación..."></lightning-spinner>
+                    <p class="tane-loading-text">Procesando segmentación...</p>
+                </div>
+            </template>
+
+            <div style="height: 450px;">
+                <lightning-datatable
+                    key-field="id"
+                    data={accounts}
+                    columns={columns}
+                    hide-checkbox-column
+                    class="tane-datatable">
+                </lightning-datatable>
+            </div>
+
+        </div>
+
+    </div>
+</template>

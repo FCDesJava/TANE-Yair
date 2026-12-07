@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"xml.preferences.showSchemaDocumentationType": "none",
+		"salesforcedx-vscode-core.show-cli-success-msg": false
+	}
+}
